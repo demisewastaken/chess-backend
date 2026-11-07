@@ -75,6 +75,9 @@ public class ChessController {
         state.put("abortTimer", game.getAbortTimerState());
         // Rematch state machine for reconnection recovery
         state.put("rematchState", game.getRematchState());
+        state.put("whiteToken", game.getWhiteToken());
+        state.put("blackToken", game.getBlackToken());
+        state.put("rematchCount", game.getRematchCount());
         return state;
     }
 
@@ -377,7 +380,6 @@ public class ChessController {
 
     // Helper: broadcast START message
     private void broadcastStart() {
-        System.out.println("DEBUG: broadcastStart called");
         // Start the authoritative 15-second abort timer for White
         game.startAbortTimer(messagingTemplate);
 
@@ -390,6 +392,10 @@ public class ChessController {
         payload.put("moveHistory", game.getMoveHistory());
         payload.put("matchStarted", true);
         payload.put("abortTimer", game.getAbortTimerState());
+        payload.put("whiteToken", game.getWhiteToken());
+        payload.put("blackToken", game.getBlackToken());
+        payload.put("isRematch", game.getRematchCount() > 0);
+        payload.put("rematchCount", game.getRematchCount());
         messagingTemplate.convertAndSend("/topic/game", (Object) payload);
     }
 

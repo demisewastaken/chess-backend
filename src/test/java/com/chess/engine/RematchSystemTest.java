@@ -255,4 +255,45 @@ public class RematchSystemTest {
         assertTrue((Boolean) acceptRes.get("matchStarted"));
         assertTrue(ctrlGame.isMatchStarted());
     }
+
+    // Scenario 13: Consecutive rematches alternate colors (1st, 2nd, 3rd, 4th game)
+    @Test
+    public void testConsecutiveRematchesAlternateColors() {
+        startAndEndGame();
+        String player1Token = game.assignPlayer(null); // originally White
+        String player2Token = game.assignPlayer(null); // originally Black
+
+        assertEquals("WHITE", game.getPlayerColor(player1Token));
+        assertEquals("BLACK", game.getPlayerColor(player2Token));
+
+        // Rematch 1 (Game 2): Player 1 becomes Black, Player 2 becomes White
+        game.requestRematch("WHITE");
+        boolean accepted1 = game.acceptRematch("BLACK");
+        assertTrue(accepted1);
+        assertEquals(1, game.getRematchCount());
+        assertEquals("BLACK", game.getPlayerColor(player1Token), "Player 1 should be Black in 1st rematch");
+        assertEquals("WHITE", game.getPlayerColor(player2Token), "Player 2 should be White in 1st rematch");
+
+        // End Game 2 cleanly
+        game.resign("WHITE"); // Current white player resigns
+
+        // Rematch 2 (Game 3): Colors swap back - Player 1 becomes White, Player 2 becomes Black
+        game.requestRematch("WHITE");
+        boolean accepted2 = game.acceptRematch("BLACK");
+        assertTrue(accepted2);
+        assertEquals(2, game.getRematchCount());
+        assertEquals("WHITE", game.getPlayerColor(player1Token), "Player 1 should be White in 2nd rematch");
+        assertEquals("BLACK", game.getPlayerColor(player2Token), "Player 2 should be Black in 2nd rematch");
+
+        // End Game 3 cleanly
+        game.resign("WHITE");
+
+        // Rematch 3 (Game 4): Inverts again
+        game.requestRematch("WHITE");
+        boolean accepted3 = game.acceptRematch("BLACK");
+        assertTrue(accepted3);
+        assertEquals(3, game.getRematchCount());
+        assertEquals("BLACK", game.getPlayerColor(player1Token), "Player 1 should be Black in 3rd rematch");
+        assertEquals("WHITE", game.getPlayerColor(player2Token), "Player 2 should be White in 3rd rematch");
+    }
 }

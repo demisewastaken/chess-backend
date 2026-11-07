@@ -30,6 +30,9 @@ public class Game {
     // Used to ensure stale scheduled tasks cannot affect a newer match.
     private volatile long matchGeneration = 0;
 
+    // Rematch counter for alternating player colors across consecutive matches
+    private int rematchCount = 0;
+
     // Current authoritative match status and terminal flag
     private volatile String currentStatus = "White's Turn";
     private volatile boolean matchEnded = false;
@@ -120,6 +123,24 @@ public class Game {
                 activeSpectators.add(cleanToken);
             }
             return "SPECTATOR";
+        }
+    }
+
+    public String getWhiteToken() {
+        synchronized (stateLock) {
+            return whiteToken;
+        }
+    }
+
+    public String getBlackToken() {
+        synchronized (stateLock) {
+            return blackToken;
+        }
+    }
+
+    public int getRematchCount() {
+        synchronized (stateLock) {
+            return rematchCount;
         }
     }
 
@@ -333,6 +354,12 @@ public class Game {
         matchGeneration++;
         turnGeneration = 0;
         lastMoveTimestamp = System.currentTimeMillis();
+
+        // Invert player seats on rematch (alternating colors: White <-> Black)
+        String tempToken = this.whiteToken;
+        this.whiteToken = this.blackToken;
+        this.blackToken = tempToken;
+        this.rematchCount++;
 
         // Clear rematch flags for the new match
         rematchStatus = RematchStatus.NONE;
@@ -1042,6 +1069,7 @@ public class Game {
             this.whiteToken = null;
             this.blackToken = null;
             this.activeSpectators.clear();
+            this.rematchCount = 0;
         }
     }
 
