@@ -63,38 +63,5 @@ public class Board {
             }
         }
     }
-
-    public void printBoard() {
-        System.out.println();
-        // Loop backwards from 7 down to 0 so Black is at the top
-        for (int i = 7; i >= 0; i--) {
-            System.out.print((i) + " "); // Print row numbers on the left
-
-            for (int j = 0; j < 8; j++) {
-                Spot spot = boxes[i][j];
-                Piece p = spot.getPiece();
-
-                if (p == null) {
-                    System.out.print("[  ] ");
-                } else {
-                    String color = p.getColor() == Color.WHITE ? "w" : "b";
-                    String type = "";
-
-                    // Determine the piece type
-                    if (p instanceof King) type = "K";
-                    else if (p instanceof Queen) type = "Q";
-                    else if (p instanceof Rook) type = "R";
-                    else if (p instanceof Bishop) type = "B";
-                    else if (p instanceof Knight) type = "N"; // N for Knight to avoid confusing with King
-                    else if (p instanceof Pawn) type = "P";
-
-                    System.out.print("[" + color + type + "] ");
-                }
-            }
-            System.out.println(); // Move to the next row
-        }
-        // Print column numbers at the bottom
-        System.out.println("    0    1    2    3    4    5    6    7\n");
-    }
 }
 

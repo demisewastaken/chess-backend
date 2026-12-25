@@ -399,15 +399,6 @@ public class ChessController {
         messagingTemplate.convertAndSend("/topic/game", (Object) payload);
     }
 
-    // Helper: broadcast rematch state update
-    private void broadcastRematchState() {
-        Map<String, Object> payload = new HashMap<>();
-        payload.put("type", "REMATCH_STATE");
-        payload.put("whiteWantsRematch", game.getWhiteWantsRematch());
-        payload.put("blackWantsRematch", game.getBlackWantsRematch());
-        messagingTemplate.convertAndSend("/topic/game", (Object) payload);
-    }
-
     private void broadcastRematchRequested() {
         Map<String, Object> payload = new HashMap<>();
         payload.put("type", "REMATCH_REQUESTED");

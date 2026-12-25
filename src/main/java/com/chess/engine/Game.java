@@ -1054,13 +1054,6 @@ public class Game {
         // Note: Preserves whiteReady, blackReady, matchStarted, whiteToken, blackToken, chatHistory
     }
 
-    // Public synchronized version for /sync consistency
-    public void resetBoardForNewMatch() {
-        synchronized (stateLock) {
-            resetBoardForNewMatchInternal();
-        }
-    }
-
     // LEAVE TABLE METHOD
     public void clearSeats() {
         synchronized (stateLock) {
